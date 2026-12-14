@@ -37,6 +37,7 @@ function calls(file: string, text: string) {
     let start = match.index + match[0].length;
     const args: string[] = [];
     let depth = 0;
+    let closed = false;
     for (const part of code.slice(start).matchAll(/"(?:\\.|[^"\\])*"|[(),]/g)) {
       const token = part[0];
       const i = match.index + match[0].length + part.index;
@@ -44,11 +45,22 @@ function calls(file: string, text: string) {
       else if (token === ")" && depth) depth--;
       else if (!depth && (token === "," || token === ")")) {
         args.push(code.slice(start, i).trim());
-        if (token === ")") break;
+        if (token === ")") {
+          closed = true;
+          break;
+        }
         start = i + 1;
       }
     }
+    if (
+      !closed ||
+      (call === "open" ? args.length < 2 : args.length !== (call === "resmgr_attach" ? 8 : 10))
+    ) {
+      throw Error(`${file} line ${line} has an incomplete ${call} call.`);
+    }
     const arg = args[call === "open" ? 0 : call === "resmgr_attach" ? 2 : 3] ?? "";
+    if (call !== "open" && args[call === "resmgr_attach" ? 3 : 4] !== "_FTYPE_ANY")
+      throw Error(`${file} line ${line} requires an ordinary _FTYPE_ANY attachment.`);
     const path = constants.get(arg) ?? /^"([^"]+)"$/.exec(arg)?.[1];
     if (!path || !/^\/[A-Za-z0-9_.+/-]+$/.test(path))
       throw Error(`${file} line ${line} needs a literal absolute path or a local string #define.`);
@@ -96,7 +108,8 @@ export function boot(files: Files) {
         block = "script";
         scripts++;
       } else if (/=\s*\{$/.test(item)) block = "other";
-      else if (item) images.add(base(item.split(/[\s=]/)[0]));
+      else if (item && !attrs.some((a) => a === "type=dir" || a === "type=link"))
+        images.add(base(item.split(/[\s=]/)[0]));
       continue;
     }
     const attributes = /^\[([^\]]*)\]/.exec(text)?.[1]?.split(/\s+/) ?? [];
@@ -108,6 +121,7 @@ export function boot(files: Files) {
     if (cmd[0] === "waitfor") {
       if (
         attributes.includes("+external") ||
+        text.endsWith("&") ||
         cmd.length < 2 ||
         cmd.length > 3 ||
         !cmd[1].startsWith("/") ||

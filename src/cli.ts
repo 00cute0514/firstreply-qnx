@@ -85,7 +85,7 @@ async function main() {
     );
   if (log)
     console.log(
-      `  ${log.illustrative ? "Illustrative" : "Imported"}   ${log.samples.length} probes   worst reply ${log.worstUs ?? "n/a"} us   ${log.late} late   ${log.failed} failed`,
+      `  ${log.illustrative ? "Illustrative" : "Imported"}   ${log.samples.length} probe${log.samples.length === 1 ? "" : "s"}   worst reply ${log.worstUs ?? "n/a"} us   ${log.late} late   ${log.failed} failed`,
     );
 }
 main().catch((e) => {

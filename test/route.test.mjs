@@ -47,6 +47,11 @@ test("stat default and tenths of a second", () => {
   assert.equal(check(wait("/dev/range")).gate.ms, 5000);
   assert.throws(() => check(wait("/dev/range 0.11")));
   assert.throws(() => check(wait("/dev/range 1 5")));
+  assert.throws(() => check(wait("/dev/range &")));
+  assert.throws(() =>
+    analyze({ ...input, "lidar.c": input["lidar.c"].replace("_FTYPE_ANY", "_FTYPE_MOUNT") }),
+  );
+  assert.throws(() => analyze({ ...input, "dock.c": 'open("/dev/range", O_RDONLY' }));
   assert.throws(() => check(wait("/dev/range").replace("waitfor", "[+external] waitfor")));
 });
 test("a daemon stays in the background even with a trailing comment", () => {

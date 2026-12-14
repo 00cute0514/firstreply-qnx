@@ -135,7 +135,7 @@ export function schedule(report: Report, readyMs: number, clientMs: number) {
   const wait = report.gate?.ms ?? 0;
   const release = Math.min(wait, readyMs);
   const open = release + clientMs;
-  const state =
+  const state: "early" | "tie" | "grant" | "eligible" =
     open < readyMs
       ? "early"
       : open === readyMs && (!report.gate || readyMs > wait)

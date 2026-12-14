@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FirstReply · QNX 8.0 path inspector</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 42 36" width="41" height="36" aria-hidden="true"><path d="M2 23H11V7H30L37 14L30 21H20V30H8" fill="none" stroke="currentColor" stroke-width="5"/></svg>FirstReply</div>
+  <span class="product">QNX 8.0 path inspector</span>
+  <div class="push actions"><button id="choose">Open files</button><input hidden id="files" type="file" accept=".build,.secpol,.c" multiple>
+  <button id="reset">Reload example</button><a href="/lab" target="_blank" rel="noopener">Codelab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></div>
+</div></header>
+<main class="wrap">
+  <div class="bar heading"><h1 id="path">Reading project…</h1><span id="origin"></span>
+    <nav class="push" aria-label="Analysis"><button id="startup" aria-pressed="true">Startup</button><button id="timing" aria-pressed="false">First read</button></nav>
+  </div>
+  <div id="notice" role="alert" hidden></div>
+  <section id="plan" aria-label="Boot review">
+    <div class="scope">
+      <div class="plot">
+        <div class="bar"><h2>Startup model</h2><span class="sub" id="gate"></span><button class="push" id="play">Replay</button></div>
+        <div id="lanes"></div>
+      </div>
+      <div class="controls">
+        <div role="status" id="verdict"></div>
+        <label>Stat ready <output id="readyOut"></output><input type="range" min="0" max="6000" step="10" value="180" id="ready"></label>
+        <label>Client delay <output id="delayOut"></output><input type="range" min="0" max="500" step="10" value="20" id="delay"></label>
+      </div>
+    </div>
+    <div class="split">
+      <section class="source">
+        <div id="tabs" class="bar"></div>
+        <pre id="code" tabindex="0" aria-label="Source preview"></pre>
+        <div class="bar toolrow"><button id="edit">Edit source</button><button id="undo">Undo</button><button id="patch" class="push">Save patch</button></div>
+      </section>
+      <section class="analysis"><div class="bar"><h2 id="count"></h2><div id="findings" class="push"></div></div>
+        <div id="detail" aria-live="polite"></div></section>
+    </div>
+  </section>
+  <section id="trace" hidden aria-label="Read latency">
+    <div class="scope">
+      <div class="plot">
+        <div class="bar"><h2>First read</h2><span class="sub" id="traceType"></span><button class="push" id="tracePlay">Replay</button></div>
+        <div id="chart"></div>
+      </div>
+      <div class="controls">
+        <div role="status" id="perf"></div>
+        <label>Budget <output id="budgetOut"></output><input type="range" min="100" max="5000" step="10" value="2000" id="budget"></label>
+        <p class="legend"><i></i>open()<i></i>read()</p>
+      </div>
+    </div>
+    <div class="split">
+      <section class="source"><div class="bar toolrow"><h2>Probe events</h2><button class="push" id="loadTrace">Import .frlog</button><input hidden id="logFile" type="file" accept=".frlog,.txt"><button id="exampleTrace">Use example</button></div>
+        <textarea spellcheck="false" id="events" aria-label="Trace events"></textarea>
+        <div class="bar toolrow"><button class="primary" id="parse">Analyze log</button><span class="sub">Serial probes · monotonic µs</span></div>
+      </section>
+      <section class="analysis"><div class="bar"><h2 id="probe"></h2><div class="push"><button id="prev">Previous</button><button id="next">Next</button></div></div><div id="stats"></div></section>
+    </div>
+  </section>
+  <footer class="bar"><span>Local analysis only. Source files stay in your browser.</span><button class="push" id="report">Export JSON</button></footer>
+</main>
+<dialog id="editor">
+  <form id="form"><h2 id="filename"></h2>
+    <textarea id="content" aria-label="Edit file" spellcheck="false"></textarea>
+    <p id="editError" role="alert"></p>
+    <div class="bar"><button type="button" id="cancel">Cancel</button><button class="push primary">Check changes</button></div>
+  </form>
+</dialog>
+</body></html>

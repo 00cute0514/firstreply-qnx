@@ -8,6 +8,8 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const assets = new Map([
   ["/", "web/index.html"],
   ["/style.css", "web/style.css"],
+  ["/space-grotesk.woff2", "web/fonts/space-grotesk.woff2"],
+  ["/ibm-plex-mono.woff2", "web/fonts/ibm-plex-mono.woff2"],
   ["/lab", "codelab/index.html"],
   ...["app", "engine", "trace", "diff", "parse"].map(
     (name) => [`/${name}.js`, `dist/${name}.js`] as const,
@@ -51,11 +53,13 @@ export function serve(port: number) {
         return;
       }
       const body = readFileSync(join(root, file));
-      const mime = file.endsWith(".js")
-        ? "text/javascript"
-        : file.endsWith(".css")
-          ? "text/css"
-          : "text/html";
+      const mime = file.endsWith(".woff2")
+        ? "font/woff2"
+        : file.endsWith(".js")
+          ? "text/javascript"
+          : file.endsWith(".css")
+            ? "text/css"
+            : "text/html";
       res.writeHead(200, { "Content-Type": `${mime}; charset=utf-8` }).end(body);
     } catch {
       res.writeHead(500).end("Missing application asset. Rebuild FirstReply.");

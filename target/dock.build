@@ -1,0 +1,8 @@
+[+script] .dock = {
+    on -T range_srv_t ranged &
+    waitfor /dev/range 5.0
+    on -T dock_t dock
+}
+
+[perms=0555] ranged
+[perms=0555] dock

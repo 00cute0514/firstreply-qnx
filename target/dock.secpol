@@ -1,0 +1,6 @@
+type range_srv_t;
+type range_ch_t;
+type dock_t;
+
+allow_attach range_srv_t /dev/range range_ch_t;
+allow dock_t range_ch_t:channel connect;

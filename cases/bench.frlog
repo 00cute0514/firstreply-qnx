@@ -1,0 +1,19 @@
+# illustrative | hand-authored intervals for the lab, no target capture
+FR1 100000 probe /dev/range 0
+FR1 100260 opened /dev/range 0
+FR1 100840 reply /dev/range 13
+FR1 103000 probe /dev/range 0
+FR1 103310 opened /dev/range 0
+FR1 104050 reply /dev/range 13
+FR1 106000 probe /dev/range 0
+FR1 106220 opened /dev/range 0
+FR1 106920 reply /dev/range 13
+FR1 109000 probe /dev/range 0
+FR1 109350 opened /dev/range 0
+FR1 111480 reply /dev/range 13
+FR1 112000 probe /dev/range 0
+FR1 112410 opened /dev/range 0
+FR1 113320 reply /dev/range 13
+FR1 115000 probe /dev/range 0
+FR1 115380 opened /dev/range 0
+FR1 116180 reply /dev/range 13

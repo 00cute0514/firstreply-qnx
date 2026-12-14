@@ -1,0 +1,7 @@
+[+script] .dock = {
+    on -T range_srv_t ranged &
+    on -T dock_t dock
+}
+
+[perms=0555] ranged
+[perms=0555] dock

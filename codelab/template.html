@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will the robot get a range reading? · FirstReply codelab</title>
+<style>
+@font-face{font-family:Space;src:url(data:font/woff2;base64,SPACEFONT);font-weight:300 700}
+@font-face{font-family:Plex;src:url(data:font/woff2;base64,MONOFONT)}
+:root{--ink:#102f3c;--accent:#006b61;--pale:#e0f5ef;--mint:#54e1c3;--mono:Plex,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:500 17px/1.5 Space,sans-serif;background:#f1f5f6}
+header,.bar,nav,.name{display:flex;align-items:center;gap:14px}
+header{background:var(--ink);color:white;min-height:71px;padding:14px 5%;flex-wrap:wrap}
+header svg{color:var(--mint)}
+.name{font-size:1.48rem;font-weight:700;letter-spacing:-.035em;gap:10px}
+header span{color:#bee1e5}
+header span:last-child{margin-left:auto}
+main{display:grid;grid-template-columns:minmax(215px,25%) minmax(0,1fr);gap:5%;width:min(90%,1190px);margin:38px auto}
+h1,h2,h3,p,pre{margin:0}
+h1{font-size:clamp(2rem,3.5vw,3.2rem);line-height:1.07;letter-spacing:-.037em;margin-bottom:14px;text-wrap:balance}
+h2{font-size:1.43rem;line-height:1.24;letter-spacing:-.025em}
+h3{font-size:1.18rem;line-height:1.32;margin-bottom:12px}
+aside{padding-top:8px}
+button,input{font:inherit}
+button{border:1px solid #becdd1;border-radius:7px;background:white;color:var(--ink);cursor:pointer;font-size:.97rem;line-height:1.3;font-weight:650;padding:11px 18px}
+button:disabled{opacity:.6;cursor:default}
+button:enabled:hover{background:#e1f0ef}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2597be;outline-offset:3px}
+nav{flex-direction:column;gap:5px;margin:20px 0}
+nav button{display:flex;align-items:center;text-align:left;width:100%;background:none;gap:13px;border:none;padding:10px}
+nav button b{display:grid;place-items:center;border-radius:50%;width:30px;height:30px;border:1px solid #b7c9d0;font:500 .89rem var(--mono);flex-shrink:0}
+nav button[aria-current=step]{background:var(--ink);color:white}
+nav button[aria-current=step]:hover{background:#1c4754}
+nav button.done b,nav button[aria-current=step] b{background:var(--mint);border-color:transparent;color:var(--ink)}
+p{max-width:72ch}
+small{font-size:.92rem;color:#45616d}
+code,pre,textarea{font:500 .93rem/1.6 var(--mono)}
+code{color:var(--accent);overflow-wrap:anywhere}
+pre{background:var(--ink);color:#e9fcff;padding:19px 22px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre em{color:var(--mint);font-style:normal}
+article{margin-top:23px;background:white;border:1px solid #cbd6db;border-radius:14px;padding:22px 26px}
+article p,article label{display:block;margin:15px 0 10px}
+article .bar{margin-top:16px;flex-wrap:wrap}
+fieldset{border:none;padding:0;margin:0}
+fieldset button{margin:5px 6px 5px 0;font-family:var(--mono);font-weight:500}
+button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--pale)}
+input[type=text]{font:500 .96rem var(--mono);width:100%;outline-offset:1px;border-radius:7px;background:#f9fcfd;border:1px solid #91adb5;padding:11px 13px;color:var(--ink);caret-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+output{display:block;min-height:28px;margin:12px 0;color:#963911;font-size:1rem;max-width:70ch;overflow-wrap:anywhere}
+output.ok{color:var(--accent)}
+a{color:var(--accent);text-underline-offset:4px}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button.primary:enabled:hover{background:#005049}
+#next{margin-left:auto}
+footer{margin-top:17px}
+progress{display:block;width:100%;margin:14px 0 10px;height:9px;accent-color:var(--accent)}
+progress::-webkit-progress-bar{background:#cedde0;border-radius:9px}
+progress::-webkit-progress-value{background:var(--accent);border-radius:9px}
+::selection{background:#a4e9df;color:var(--ink)}
+.meter{display:block;width:100%;height:10px;margin:12px 0;background:#c6e5e1;border-radius:7px;overflow:hidden}
+.meter i{display:block;background:var(--accent);height:100%}
+@media(max-width:770px){main{display:block;width:92%;margin:12px auto}aside h2,aside small,aside progress{display:none}nav{margin:0 0 22px;flex-direction:row;overflow:auto}nav button{width:auto;white-space:nowrap}nav button:not([aria-current=step]) span{display:none}header{gap:8px}header span:last-child{display:none}article{padding:15px}pre{padding:12px;font-size:.8rem}button{font-size:.91rem;padding:9px 13px}h1{font-size:2rem}article .bar{gap:7px}#next{margin:0}}
+</style></head>
+<body>
+<header><div class="name"><svg viewBox="0 0 42 36" width="40" height="36" aria-hidden="true"><path d="M2 23H11V7H30L37 14L30 21H20V30H8" fill="none" stroke="currentColor" stroke-width="5"/></svg>FirstReply</div>
+<span>QNX 8.0 codelab</span><span>Offline lab · Team NoA</span></header>
+<main>
+<aside><h2>One range reading</h2><progress id="progress" max="5" value="0" aria-label="Exercises complete"></progress><small id="score"></small>
+<nav aria-label="Lessons"></nav>
+<small>Five exercises run in this page. Only the optional target run needs an SDP license.</small></aside>
+<section>
+<h1 id="title" tabindex="-1"></h1><p id="intro"></p>
+<article>
+<div id="exercise"></div>
+<output id="feedback" aria-live="polite"></output>
+<div class="bar"><button class="primary" id="check">Check answer</button><button id="hint">Hint</button><button id="next">Next lesson</button></div>
+</article>
+<footer><small>Reference · <a id="reference" target="_blank" rel="noopener"></a></small></footer>
+</section>
+</main>
+<script>LESSONSCRIPT</script>
+</body></html>

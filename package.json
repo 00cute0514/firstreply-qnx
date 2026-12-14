@@ -4,12 +4,20 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsc",
     "start": "npm run build && node dist/cli.js serve",
     "test": "npm run build && node --test test/*.test.mjs",
-    "lint": "biome lint src test && tsc --noEmit"
+    "lint": "biome lint src test && tsc --noEmit",
+    "lab": "npm run build && node codelab/build.mjs"
   },
-  "devDependencies": {"@biomejs/biome":"2.3.8","@types/node":"22.19.3","typescript":"5.9.3"}
+  "devDependencies": {
+    "@biomejs/biome": "2.3.8",
+    "@types/node": "22.19.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  }
 }

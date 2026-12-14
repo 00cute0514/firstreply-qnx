@@ -171,7 +171,7 @@ export function boot(files: Files) {
 export function policy(files: Files) {
   const file = one(files, ".secpol");
   const text = files[file].replace(/#[^\n]*/g, blank);
-  const types = new Set<string>(["default"]);
+  const types = new Set<string>();
   const paths: (Source & { type: string; path: string; channel: string })[] = [];
   const grants: (Source & { client: string; channel: string })[] = [];
   let start = 0;

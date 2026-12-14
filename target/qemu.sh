@@ -20,5 +20,5 @@ mkdir -p "$out/vm"
 cd "$out/vm"
 mkqnximage --type=qemu --arch="$FR_ARCH"
 mkdir -p local/snippets
-printf '[perms=0555] /proc/boot/ranged=%s/ranged\n[perms=0555] /proc/boot/dock=%s/dock\n' "$out" "$out" > local/snippets/ifs_files.firstreply
+printf '[perms=0555 autoso=add -optional] /proc/boot/ranged=%s/ranged\n[perms=0555 autoso=add -optional] /proc/boot/dock=%s/dock\n' "$out" "$out" > local/snippets/ifs_files.firstreply
 mkqnximage --build --run

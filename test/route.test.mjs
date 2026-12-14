@@ -117,10 +117,16 @@ test("matching inherited, default and explicitly relabeled channels", () => {
   const script = wait("/dev/range 1.2");
   for (const rules of [
     policy.replace("range range_t;", "range;"),
-    policy.replace("range range_t;", "range default;"),
+    policy.replace("type range_t;", "type default;").replace("range range_t;", "range default;"),
     policy.replace("lidar_t:channel connect", "range_t : channel {\n connect }"),
   ])
     assert.deepEqual(check(script, rules).issues, []);
+});
+test("an explicit reference to the reserved default type requires its declaration", () => {
+  assert.throws(
+    () => check(wait("/dev/range"), policy.replace("range range_t;", "range default;")),
+    /undeclared type default/,
+  );
 });
 test("missing attach remains unresolved until a path rule exists", () => {
   const r = check(wait("/dev/range"), policy.replace(/allow_attach.*;/, ""));

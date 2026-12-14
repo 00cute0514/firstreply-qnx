@@ -7,11 +7,11 @@ web
 
 ## Stack
 
-The implementation brief delegates the stack. TypeScript runs the same analysis in Node and a local browser. The codelab is a standalone HTML document.
+A shared TypeScript engine runs in Node.js and in a local browser. The codelab embeds that engine in one standalone HTML document.
 
 ## Users
 
-The design assumes an embedded developer integrating a sensor service on QNX OS 8.0 and a reviewer who has no board. The developer needs to explain a missing first reading before changing a startup script.
+An embedded developer integrating a sensor service on QNX OS 8.0 needs to explain a missing first reading before changing a startup script. A second engineer should be able to reproduce the finding without borrowing a board.
 
 ## Product purpose
 

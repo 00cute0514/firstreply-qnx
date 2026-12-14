@@ -70,3 +70,14 @@ test("the local server has a read-only asset list", async (t) => {
   assert.equal((await fetch(`${url}/.git/config`)).status, 404);
   assert.equal((await fetch(`${url}/sample.json`, { method: "POST" })).status, 403);
 });
+test("the codelab can load both embedded fonts under the local server policy", async (t) => {
+  const server = serve(0);
+  t.after(() => server.close());
+  await once(server, "listening");
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const lab = await fetch(`${url}/lab`);
+  assert.equal(lab.status, 200);
+  assert.equal((await lab.text()).match(/data:font\/woff2;base64,/g)?.length, 2);
+  assert.match(lab.headers.get("content-security-policy"), /font-src 'self' data:/);
+  assert.doesNotMatch((await fetch(url)).headers.get("content-security-policy"), /data:/);
+});

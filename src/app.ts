@@ -144,8 +144,9 @@ function showSource(file: string, line?: number) {
   code.scrollTop = 0;
   const mark = code.querySelector(".focus");
   if (mark && code.scrollHeight > code.clientHeight) {
-    const rowHeight = mark.getBoundingClientRect().height;
-    code.scrollTop = Math.max(0, (Number(target) - 4) * rowHeight);
+    const lineHeight = Number.parseFloat(getComputedStyle(mark).lineHeight);
+    const context = file === client.file ? 1 : 3;
+    code.scrollTop = Math.max(0, (Number(target) - 1 - context) * lineHeight);
   }
 }
 

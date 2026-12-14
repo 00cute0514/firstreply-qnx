@@ -22,7 +22,7 @@ export function serve(port: number) {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader(
       "Content-Security-Policy",
-      `default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'${req.url === "/lab" ? " 'unsafe-inline'" : ""}`,
+      `default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'${req.url === "/lab" ? " 'unsafe-inline'; font-src 'self' data:" : ""}`,
     );
     const address = server.address();
     if (

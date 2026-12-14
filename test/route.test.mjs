@@ -30,6 +30,13 @@ test("reviewing each proposal produces a clean plan and leaves the input intact"
 
 const build = input["station.build"];
 const policy = input["station.secpol"];
+test("a disabled C endpoint or a redefined path cannot prove a match", () => {
+  const disabled = `#if USE_RANGE\n${input["dock.c"]}\n#endif`;
+  assert.throws(() => analyze({ ...input, "dock.c": disabled }), /conditional/);
+  const revised =
+    '#define PATH "/dev/x"\nopen(PATH, O_RDONLY);\n#undef PATH\n#define PATH "/dev/range"';
+  assert.throws(() => analyze({ ...input, "dock.c": revised }), /redefin/);
+});
 function check(script = build, rules = policy) {
   return analyze({ ...input, "station.build": script, "station.secpol": rules });
 }
@@ -42,6 +49,14 @@ test("parse multiple inline scripts and keep the first matching barrier", () => 
 test("ignore an unrelated gate and never accept a late one", () => {
   assert.equal(check(wait("/dev/other")).issues[0].code, "WAIT");
   assert.equal(check(build.replace("\n}", "\n waitfor /dev/range\n}")).gate, undefined);
+});
+test("a persistent external modifier cannot turn an external wait into an internal one", () => {
+  const withExternal = wait("/dev/range").replace("waitfor", "[+external]\n waitfor");
+  assert.throws(() => check(withExternal), /external/);
+  assert.throws(
+    () => check(build.replace(" on -T dock_t", " [+external]\n on -T dock_t")),
+    /external/,
+  );
 });
 test("stat default and tenths of a second", () => {
   assert.equal(check(wait("/dev/range")).gate.ms, 5000);

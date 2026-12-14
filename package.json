@@ -11,7 +11,7 @@
     "build": "tsc",
     "start": "npm run build && node dist/cli.js serve",
     "test": "npm run build && node --test test/*.test.mjs",
-    "lint": "biome lint src test && tsc --noEmit",
+    "lint": "biome lint src test codelab/build.mjs && tsc --noEmit",
     "lab": "npm run build && node codelab/build.mjs"
   },
   "devDependencies": {

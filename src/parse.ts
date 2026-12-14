@@ -24,7 +24,15 @@ function calls(file: string, text: string) {
     (t) => (t.startsWith("/") ? blank(t) : t),
   );
   const constants = new Map<string, string>();
+  const conditional = /^[ \t]*#[ \t]*(?:if|ifdef|ifndef|elif|else|endif)\b/m.exec(code);
+  if (conditional)
+    throw Error(
+      `${file} line ${lineAt(code, conditional.index)} • Isolate the active code without conditional directives.`,
+    );
+  const changed = new Set<string>();
+  for (const m of code.matchAll(/^[ \t]*#[ \t]*undef[ \t]+(\w+)/gm)) changed.add(m[1]);
   for (const m of code.matchAll(/^\s*#define\s+(\w+)\s+"([^"]+)"[ \t]*$/gm)) {
+    if (constants.has(m[1])) changed.add(m[1]);
     constants.set(m[1], m[2]);
   }
   const found: Endpoint[] = [];
@@ -61,6 +69,8 @@ function calls(file: string, text: string) {
     const arg = args[call === "open" ? 0 : call === "resmgr_attach" ? 2 : 3] ?? "";
     if (call !== "open" && args[call === "resmgr_attach" ? 3 : 4] !== "_FTYPE_ANY")
       throw Error(`${file} line ${line} requires an ordinary _FTYPE_ANY attachment.`);
+    if (changed.has(arg))
+      throw Error(`${file} line ${line} • Resolve redefinitions of ${arg} before analysis.`);
     const path = constants.get(arg) ?? /^"([^"]+)"$/.exec(arg)?.[1];
     if (!path || !/^\/[A-Za-z0-9_.+/-]+$/.test(path))
       throw Error(`${file} line ${line} needs a literal absolute path or a local string #define.`);
@@ -118,6 +128,8 @@ export function boot(files: Files) {
       .replace(/&$/, "")
       .trim()
       .split(/\s+/);
+    if (!cmd[0] && attributes.includes("+external"))
+      throw fail("Isolate internal commands without a persistent +external modifier.");
     if (cmd[0] === "waitfor") {
       if (
         attributes.includes("+external") ||

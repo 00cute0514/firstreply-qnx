@@ -31,6 +31,7 @@ nav{background:#dce6e8;border-radius:10px;padding:4px;gap:3px}
 nav button{min-width:108px}
 .scope{background:var(--navy);color:#f6ffff;border-radius:15px;display:grid;grid-template-columns:minmax(0,1fr) 28%;overflow:hidden}
 .plot{padding:18px 26px 16px;min-width:0}
+.plot>.bar{min-height:34px}
 .scope .sub{color:#b8d2d9;margin-left:7px}
 .scope button{color:var(--aqua);border:1px solid #487179;padding:7px 14px}
 .scope button:hover{background:#254c58}
@@ -125,4 +126,8 @@ pre{line-height:22px}
  .bar.toolrow{gap:5px}.legend{font-size:.78rem;gap:4px}.legend i{width:12px}.legend i+i{margin-left:6px}#chart{gap:1%}#chart button span{font-size:.66rem}
 }
 @media(max-width:520px){.actions{margin-left:0;width:100%;justify-content:space-between}.heading nav{width:100%}nav button{flex:1}.controls{display:flex}.controls label{width:100%}h2{font-size:1.04rem}.plot .bar .sub{order:3;width:100%}h1{font-size:1.33rem}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#events,pre{flex:0 0 auto;padding-block:0;margin-block:11px;height:242px}
+#events{height:220px}
+.source{justify-content:space-between}
+@media(max-height:940px),(max-width:760px){#events,pre{height:176px}#events{height:154px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#play,#tracePlay{display:none}}
